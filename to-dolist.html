@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Center everything */
+body {
+  background: #0b2136;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+}
+
+/* Title */
+h1 {
+  margin-bottom: 20px;
+  color: #fff8f8;
+}
+
+/* Form styling */
+form {
+  background: #b3c1d2;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Label */
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+/* Input field */
+#task-input {
+  padding: 8px;
+  width: 220px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+/* Button */
+button {
+  padding: 8px 12px;
+  border: none;
+  background: #33a233;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+/* Task list */
+#task-list {
+  list-style: none;
+  margin-top: 20px;
+  width: 300px;
+}
+
+/* Each task item */
+#task-list li {
+  background: #ffffff;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Completed task (you can toggle this class with JS later) */
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+  </style>
+</head>
+<body>
+
+  <h1>To Do List</h1>
+
+  <form>
+    <label>Enter a new task</label><br><br>
+    <input type="text" id="task-input" />
+    <button>Add task</button>
+  </form>
+
+  <ul id="task-list"></ul>
+
+  <script>
+    const form = document.querySelector('form');
+    const taskList = document.querySelector('#task-list');
+
+    function addTask(task) {
+      const li = document.createElement('li');
+
+      li.innerHTML = `
+        <div>
+          <input type="checkbox" class="check">
+          <span>${task}</span>
+        </div>
+        <button class="delete-btn">X</button>
+      `;
+
+      // Mark as completed
+      li.querySelector('.check').addEventListener('change', function () {
+        li.classList.toggle('completed');
+      });
+
+      // Delete task
+      li.querySelector('.delete-btn').addEventListener('click', function () {
+        li.remove();
+      });
+
+      taskList.appendChild(li);
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const input = document.querySelector('#task-input');
+      const task = input.value.trim();
+
+      if (task === '') return;
+
+      addTask(task);
+      input.value = '';
+    });
+  </script>
+
+</body>
+</html>
