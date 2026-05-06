@@ -3,7 +3,6 @@
 A simple and interactive To-Do application built using **HTML**, **CSS**, and **Vanilla JavaScript**. This project helps users manage daily tasks efficiently with a clean UI and basic functionality like adding, deleting, and marking tasks as complete.
 
 ---
-
 ## 🚀 Features
 
 * ✅ Add new tasks
@@ -13,7 +12,6 @@ A simple and interactive To-Do application built using **HTML**, **CSS**, and **
 * 💾 Data persistence using `localStorage` *(if implemented)*
 * 📱 Responsive design for mobile and desktop
 * 🎨 Clean and minimal UI
-
 ---
 
 ## 📂 Project Structure
